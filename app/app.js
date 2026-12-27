@@ -275,7 +275,15 @@
     }
 
     if (DIRS[k]) {
-      if (typing) return;
+      if (typing) {
+        /* Up/Down leave a text field (to reach Save), Left/Right stay for the cursor */
+        if (k === 38 || k === 40) {
+          try { active.blur(); } catch (e) {}
+          e.preventDefault();
+          moveFocus(DIRS[k]);
+        }
+        return;
+      }
       if (state.overlayHidden && currentViewName() === "player") { e.preventDefault(); revealOverlay(); return; }
       e.preventDefault();
       moveFocus(DIRS[k]);

@@ -9,6 +9,6 @@
  * always wins over whatever is baked in here.
  */
 window.VIDKING_CONFIG = {
-  tmdbKey: "", // left blank: the key is entered once in Settings and stored locally
+  tmdbKey: "29c1ba1fb793d9b623e3b2630bebcbab", // baked default key
   defaultTheme: "modern"
 };
