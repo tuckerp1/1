@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "od-design-system-project/v1",
+  "id": "vidking-tv",
+  "name": "Vidking TV",
+  "source": "nexu-io/open-design/design-systems/linear-app",
+  "description": "Dark cinematic 10-foot streaming UI for TizenBrew, derived from the Linear system in open-design.",
+  "tokens": "tokens.css",
+  "design": "DESIGN.md"
+}

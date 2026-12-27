@@ -1,0 +1,24 @@
+{
+  "name": "vidking-tv",
+  "appName": "Vidking TV",
+  "version": "1.0.0",
+  "description": "A modern, multi-theme movie & TV streaming wrapper for TizenBrew — powered by the Vidking player and TMDB.",
+  "packageType": "app",
+  "appPath": "app/index.html",
+  "keys": [
+    "MediaPlayPause",
+    "MediaPlay",
+    "MediaPause",
+    "MediaStop",
+    "MediaFastForward",
+    "MediaRewind",
+    "MediaTrackNext",
+    "MediaTrackPrevious"
+  ],
+  "author": "you",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/USER/vidking-tv"
+  }
+}
