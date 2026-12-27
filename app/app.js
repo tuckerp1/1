@@ -814,7 +814,8 @@
 
     var input = qs("#search-input");
     var timer = null;
-    setTimeout(function () { if (input) input.focus(); }, 60);
+    /* real focus + ring so the TV keyboard opens (same fix as the key field) */
+    if (input) setFocus(input);
 
     function doSearch(q) {
       var box = qs("#search-results");
@@ -841,12 +842,6 @@
 
     input.addEventListener("keydown", function (e) {
       if (e.keyCode === 13) { e.preventDefault(); doSearch(input.value.trim()); }
-      else if (e.keyCode === 40) {
-        e.preventDefault();
-        input.blur();
-        var first = qs("#search-results .card");
-        if (first) setFocus(first);
-      }
     });
   };
 

@@ -224,7 +224,7 @@ button {
 .topbar-actions { display: flex; }
 
 /* Netflix-style category nav */
-.nav { display: flex; align-items: center; margin-left: 30px; }
+.nav { display: flex; align-items: center; margin-left: 30px; flex-wrap: nowrap; }
 .nav-link {
   margin-right: 22px;
   padding: 8px 2px;
@@ -232,6 +232,7 @@ button {
   font-weight: 600;
   color: var(--text-dim);
   border-bottom: 2px solid transparent;
+  white-space: nowrap;
 }
 .nav-link.active { color: var(--text); border-bottom-color: var(--accent); }
 .nav-link.focused { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
