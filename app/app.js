@@ -859,7 +859,8 @@
         '<h1 class="settings-title">Settings</h1>' +
         '<div class="setting-group">' +
           '<label class="setting-label">TMDB key \u2014 v3 API key or v4 read token</label>' +
-          '<input id="key-input" class="focusable setting-input" type="text" placeholder="paste key or token" value="' + esc(state.key) + '" />' +
+          (state.key ? '<div class="key-saved">\u2713 Key saved \u2014 enter a new one to replace</div>' : '') +
+          '<input id="key-input" class="focusable setting-input" type="text" autocomplete="off" spellcheck="false" placeholder="' + (state.key ? "enter a new key to replace" : "paste key or token") + '" value="" />' +
           '<button class="btn btn-primary focusable" data-action="save-key">Save Key</button>' +
         '</div>' +
         '<div class="setting-group">' +
@@ -1193,14 +1194,19 @@
     var el = qs("#key-input");
     if (!el) return;
     var v = el.value.trim();
-    if (!v) { toast("Paste a key first"); return; }
+    if (!v) {
+      toast(state.key ? "Key already saved" : "Paste a key first");
+      return;
+    }
     state.key = v;
     lsSet(LS_KEY, v);
+    el.value = ""; /* never keep the key in the field */
     var top = state.stack[state.stack.length - 1];
     if (top && top.name === "settings" && top.args && top.args.onboarding) {
       replaceView("home");
       toast("Key saved. Loading library\u2026");
     } else {
+      VIEWS.settings(top.args || {});
       toast("Key saved");
     }
   }
