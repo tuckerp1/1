@@ -210,8 +210,16 @@
   function setFocus(el, noScroll) {
     if (!el) return;
     state.focusables.forEach(function (f) { f.classList.remove("focused"); });
+    /* leaving a text field: drop real focus so the TV keyboard closes */
+    if (state.current && state.current !== el && (state.current.tagName === "INPUT" || state.current.tagName === "TEXTAREA")) {
+      try { state.current.blur(); } catch (e) {}
+    }
     state.current = el;
     el.classList.add("focused");
+    /* entering a text field: give it real DOM focus so the on-screen keyboard opens */
+    if (el.tagName === "INPUT" || el.tagName === "TEXTAREA") {
+      try { el.focus(); } catch (e) {}
+    }
     if (!noScroll && el.scrollIntoView) {
       try { el.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" }); }
       catch (e) { el.scrollIntoView(); }
@@ -276,6 +284,12 @@
     }
 
     if (k === 10009 || k === 461) {
+      var ae = document.activeElement;
+      if (ae && (ae.tagName === "INPUT" || ae.tagName === "TEXTAREA")) {
+        try { ae.blur(); } catch (e) {}
+        e.preventDefault();
+        return;
+      }
       if (currentViewName() === "player") { e.preventDefault(); closePlayer(); return; }
       if (state.stack.length > 1) { e.preventDefault(); goBack(); }
     }
